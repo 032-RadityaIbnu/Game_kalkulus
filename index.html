@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus Quest - Adventure Begins</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MAIN MENU -->
+    <main id="main-menu" class="screen active">
+        <div class="overlay"></div>
+
+        <nav class="navbar">
+            <div class="logo">✦ CALCULUS QUEST</div>
+            <div class="nav-label">EDUCATIONAL RPG</div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">AN EPIC MATHEMATICAL ADVENTURE</span>
+
+                <h1>THE WORLD<br>OF <span>CALCULUS</span></h1>
+
+                <p>
+                    Sebuah petualangan untuk memulihkan dunia melalui
+                    kekuatan Limit, Derivatives, dan Integral.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="startGame()">
+                        START ADVENTURE →
+                    </button>
+
+                    <button class="secondary-btn" onclick="showGuide()">
+                        HOW TO PLAY
+                    </button>
+                </div>
+
+                <div class="hero-footer">
+                    <span>✦ 3 MYSTICAL WORLDS</span>
+                    <span>✦ 9 QUESTS</span>
+                    <span>✦ 33 CHALLENGES</span>
+                    <button class="link-btn" onclick="resetProgress()">
+                        RESET PROGRESS
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- WORLD MAP -->
+    <main id="world-map" class="screen">
+
+        <nav class="game-navbar">
+            <div class="logo">✦ CALCULUS QUEST</div>
+
+            <div class="player-info">
+                <span class="level-display">⚔ ADVENTURER</span>
+                <span class="xp-display">⭐ 0 XP</span>
+            </div>
+        </nav>
+
+        <section class="map-container">
+
+            <div class="map-heading">
+                <span class="eyebrow">CHOOSE YOUR DESTINATION</span>
+                <h1>THE THREE WORLDS</h1>
+                <p>Setiap perjalanan dimulai dengan satu langkah.</p>
+            </div>
+
+            <div class="world-grid" id="world-grid"></div>
+
+            <button class="back-btn" onclick="goHome()">
+                ← BACK TO MAIN MENU
+            </button>
+
+        </section>
+    </main>
+
+
+    <!-- GUIDE MODAL -->
+    <div id="guide-modal" class="modal"
+        role="dialog" aria-modal="true" aria-labelledby="guide-title">
+
+        <div class="modal-content">
+
+            <h2 id="guide-title">HOW TO PLAY</h2>
+
+            <p>
+                Jelajahi tiga dunia kalkulus dan selesaikan setiap quest.
+            </p>
+
+            <ul>
+                <li>Pelajari materi sebelum menjawab tantangan.</li>
+                <li>Setiap jawaban benar memberi 100 XP. Skor sempurna memberi bonus 50 XP.</li>
+                <li>Jawab benar minimal 2 dari 3 soal (3 dari 5 soal untuk Guardian) agar quest selesai.</li>
+                <li>Saat melawan Guardian, kamu punya 3 nyawa ❤️.</li>
+                <li>Selesaikan semua quest di satu dunia untuk membuka dunia berikutnya.</li>
+            </ul>
+
+            <button onclick="closeGuide()">
+                UNDERSTOOD
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- MESSAGE MODAL -->
+    <div id="message-modal" class="modal"
+        role="dialog" aria-modal="true" aria-labelledby="message-title">
+
+        <div class="modal-content">
+
+            <h2 id="message-title"></h2>
+
+            <p id="message-text"></p>
+
+            <button id="message-button" onclick="closeMessage()">
+                CONTINUE
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- QUEST SCREEN -->
+    <main id="quest-screen" class="screen">
+
+        <nav class="game-navbar">
+            <div class="logo">✦ CALCULUS QUEST</div>
+
+            <div class="player-info">
+                <span class="level-display">⚔ ADVENTURER</span>
+                <span class="xp-display">⭐ 0 XP</span>
+            </div>
+        </nav>
+
+        <section class="quest-container">
+
+            <button class="back-btn" onclick="backToMap()">
+                ← BACK TO WORLD MAP
+            </button>
+
+            <div class="quest-header">
+
+                <span class="eyebrow" id="quest-world">
+                    WORLD 01
+                </span>
+
+                <h1 id="quest-title">LIMIT FOREST</h1>
+
+                <p id="quest-description">
+                    Discover the mystery of approaching values.
+                </p>
+
+            </div>
+
+
+            <div class="adventure-layout">
+
+                <!-- NPC -->
+                <div class="npc-panel">
+
+                    <div class="npc-avatar" id="npc-avatar">🧙</div>
+
+                    <span class="eyebrow" id="npc-role">FOREST GUARDIAN</span>
+
+                    <h2 id="npc-name">Eldric the Wise</h2>
+
+                    <div class="dialogue-box">
+                        <p id="npc-dialogue"></p>
+                    </div>
+
+                </div>
+
+
+                <!-- QUEST JOURNAL -->
+                <div class="quest-panel">
+
+                    <span class="eyebrow">YOUR MISSION</span>
+
+                    <h2>QUEST JOURNAL</h2>
+
+                    <div id="quest-list"></div>
+
+                    <button class="primary-btn quest-start"
+                        id="quest-action-button">
+                        BEGIN FIRST QUEST →
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- LEARNING SCREEN -->
+    <main id="learning-screen" class="screen">
+
+        <nav class="game-navbar">
+            <div class="logo">✦ CALCULUS QUEST</div>
+
+            <div class="player-info">
+                <span>⭐ <span id="learning-xp">0</span> XP</span>
+            </div>
+        </nav>
+
+        <section class="learning-container">
+
+            <button class="back-btn" onclick="backToQuest()">
+                ← BACK TO QUEST
+            </button>
+
+            <div class="learning-header">
+
+                <span class="eyebrow" id="lesson-eyebrow">
+                    LIMIT FOREST / MAIN QUEST 01
+                </span>
+
+                <h1 id="lesson-title">THE FIRST DISCOVERY</h1>
+
+                <p id="lesson-subtitle">
+                    Learn the fundamentals of mathematical limits.
+                </p>
+
+            </div>
+
+            <div class="lesson-card" id="lesson-content"></div>
+
+            <button class="primary-btn learning-start"
+                id="lesson-start-btn"
+                onclick="beginQuiz()">
+                I'M READY FOR THE CHALLENGE →
+            </button>
+
+        </section>
+    </main>
+
+
+    <!-- QUIZ SCREEN -->
+    <main id="quiz-screen" class="screen">
+
+        <nav class="game-navbar">
+
+            <div class="logo">✦ CALCULUS QUEST</div>
+
+            <div class="player-info">
+                <span id="quiz-world-label">⚔ LIMIT CHALLENGE</span>
+                <span class="xp-display">⭐ 0 XP</span>
+            </div>
+
+        </nav>
+
+        <section class="quiz-container">
+
+            <button class="back-btn" onclick="leaveQuiz()">
+                ← LEAVE TRIAL
+            </button>
+
+            <div class="quiz-heading">
+
+                <span class="eyebrow" id="quiz-eyebrow">
+                    FOREST TRIAL
+                </span>
+
+                <h1 id="quiz-title">TEST YOUR KNOWLEDGE</h1>
+
+                <p>
+                    Jawab dengan benar untuk memulihkan energi dunia ini.
+                </p>
+
+            </div>
+
+            <div id="boss-panel" class="boss-panel" hidden>
+                <div class="boss-top">
+                    <span id="boss-name">GUARDIAN</span>
+                    <span id="quiz-lives" aria-label="Nyawa tersisa">❤️❤️❤️</span>
+                </div>
+                <div class="boss-bar">
+                    <div id="boss-hp-fill"></div>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+
+                <div class="quiz-progress">
+
+                    <span id="question-number">
+                        QUESTION 1 / 3
+                    </span>
+
+                    <span id="quiz-score">
+                        ⭐ 0 XP
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+                    <div id="quiz-progress-bar"></div>
+                </div>
+
+                <h2 id="question-text"></h2>
+
+                <div id="question-visual"></div>
+
+                <div id="answer-options" class="answer-options"></div>
+
+                <div id="quiz-feedback" aria-live="polite"></div>
+
+                <button id="next-question"
+                    class="primary-btn learning-start"
+                    onclick="nextQuestion()" disabled>
+
+                    NEXT QUESTION →
+
+                </button>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- RESULT SCREEN -->
+    <main id="result-screen" class="screen">
+
+        <section class="result-container">
+
+            <div class="result-icon" id="result-icon">🏆</div>
+
+            <span class="eyebrow" id="result-eyebrow">QUEST COMPLETED</span>
+
+            <h1 id="result-title">
+                WELL DONE, ADVENTURER!
+            </h1>
+
+            <p id="result-description">
+                You have completed your challenge.
+            </p>
+
+            <div class="result-score">
+
+                <span>YOUR REWARD</span>
+
+                <h2 id="result-xp">0 XP</h2>
+
+            </div>
+
+            <div class="result-actions">
+
+                <button class="primary-btn"
+                    id="claim-reward-button"
+                    onclick="resultPrimary()">
+
+                    CLAIM REWARD →
+
+                </button>
+
+                <button class="secondary-btn"
+                    onclick="backToQuest()">
+
+                    ← BACK TO QUEST
+
+                </button>
+
+            </div>
+
+        </section>
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1041 @@
+
+/* =========================================
+   CALCULUS QUEST - GLOBAL STYLE
+========================================= */
+ 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1020;
+    color: white;
+}
+ 
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+ 
+.screen.active {
+    display: block;
+}
+ 
+button {
+    cursor: pointer;
+    transition: .25s;
+    font-weight: 700;
+}
+ 
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+ 
+.primary-btn,
+.secondary-btn {
+    padding: 16px 25px;
+    border-radius: 5px;
+    letter-spacing: 1px;
+}
+ 
+.primary-btn {
+    background: #eebd61;
+    border: 1px solid #eebd61;
+    color: #151525;
+}
+ 
+.primary-btn:hover:not(:disabled) {
+    background: #ffda8c;
+    transform: translateY(-3px);
+}
+ 
+.secondary-btn {
+    color: white;
+    background: transparent;
+    border: 1px solid #ffffff60;
+}
+ 
+.secondary-btn:hover {
+    background: #ffffff20;
+}
+ 
+.logo {
+    color: #f4c66a;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+ 
+.eyebrow {
+    color: #f4c66a;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+ 
+.navbar,
+.game-navbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 8%;
+    border-bottom: 1px solid #ffffff20;
+}
+ 
+.player-info {
+    display: flex;
+    gap: 25px;
+    font-size: 13px;
+    color: #f4c66a;
+}
+ 
+.back-btn {
+    margin-top: 30px;
+    color: #f4c66a;
+    background: none;
+    border: none;
+    font-size: 14px;
+}
+ 
+ 
+/* =========================================
+   MAIN MENU
+========================================= */
+ 
+#main-menu {
+    position: relative;
+    background-color: #0b1020;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7,12,29,.97),
+            rgba(7,12,29,.55)
+        ),
+        url('assets/images/main-background.jpg')
+        center/cover no-repeat;
+}
+ 
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        #0b1020 0%,
+        transparent 45%
+    );
+    pointer-events: none;
+}
+ 
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+}
+ 
+.hero-content {
+    max-width: 650px;
+}
+ 
+.hero h1 {
+    font-size: clamp(45px, 7vw, 82px);
+    line-height: 1.05;
+    margin: 22px 0;
+    font-weight: 900;
+}
+ 
+.hero h1 span {
+    color: #f4c66a;
+}
+ 
+.hero p {
+    color: #c1c8d8;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+ 
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+ 
+.hero-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 65px;
+    color: #9ba7bd;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+ 
+ 
+/* =========================================
+   WORLD MAP
+========================================= */
+ 
+#world-map {
+    background:
+        radial-gradient(
+            ellipse at top,
+            #252d50,
+            #0b1020 65%
+        );
+}
+ 
+.map-container {
+    max-width: 1250px;
+    padding: 65px 30px;
+    margin: auto;
+}
+ 
+.map-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+ 
+.map-heading h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+ 
+.map-heading p {
+    color: #aab5c8;
+}
+ 
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+ 
+.world-card {
+    min-height: 370px;
+    padding: 25px;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    background: #ffffff08;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: .3s;
+}
+ 
+.world-card:hover {
+    transform: translateY(-8px);
+    border-color: #f4c66a;
+    background: #ffffff12;
+}
+ 
+.world-number {
+    color: #f4c66a;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+ 
+.world-icon {
+    font-size: 60px;
+    margin: 25px 0;
+}
+ 
+.world-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+ 
+.world-card p {
+    color: #b0b9cb;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+ 
+.world-status {
+    color: #77dba2;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+ 
+.world-status.locked {
+    color: #f18b8b;
+}
+ 
+.world-card button {
+    width: 100%;
+    padding: 13px;
+    background: #eebd61;
+    border: none;
+    color: #151525;
+    border-radius: 5px;
+}
+ 
+.world-card button:disabled {
+    background: #42475a;
+    color: #aeb5c5;
+}
+ 
+ 
+/* =========================================
+   GUIDE MODAL
+========================================= */
+ 
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: #000b;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+ 
+.modal.show {
+    display: flex;
+}
+ 
+.modal-content {
+    background: #1b2340;
+    border: 1px solid #f4c66a;
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 450px;
+    width: 100%;
+}
+ 
+.modal-content h2 {
+    color: #f4c66a;
+    margin-bottom: 15px;
+}
+ 
+.modal-content p,
+.modal-content li {
+    color: #c1c8d8;
+    line-height: 1.8;
+}
+ 
+.modal-content ul {
+    padding: 20px;
+}
+ 
+.modal-content button {
+    width: 100%;
+    padding: 13px;
+    background: #eebd61;
+    border: none;
+    color: #151525;
+    border-radius: 5px;
+}
+ 
+ 
+/* =========================================
+   QUEST SCREEN
+========================================= */
+ 
+.quest-container {
+    max-width: 1150px;
+    padding: 30px;
+    margin: auto;
+}
+ 
+.quest-header {
+    text-align: center;
+    margin: 35px 0;
+}
+ 
+.quest-header h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    color: #f4c66a;
+    margin: 15px 0;
+}
+ 
+.quest-header p {
+    color: #b0b9cb;
+}
+ 
+.adventure-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 25px;
+}
+ 
+.npc-panel,
+.quest-panel {
+    background: #ffffff09;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    padding: 30px;
+}
+ 
+.npc-panel {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+ 
+.npc-avatar {
+    font-size: 90px;
+    margin: 20px 0;
+    background: #ffffff10;
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+ 
+.npc-panel h2 {
+    margin: 12px 0;
+    color: #f4c66a;
+}
+ 
+.dialogue-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: #0b1020;
+    border-left: 3px solid #f4c66a;
+    text-align: left;
+    border-radius: 6px;
+    line-height: 1.8;
+    color: #c1c8d8;
+}
+ 
+.quest-panel h2 {
+    margin: 12px 0 25px;
+}
+ 
+.quest-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 15px;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    background: #ffffff08;
+}
+ 
+.quest-item h3 {
+    margin: 8px 0;
+    font-size: 16px;
+}
+ 
+.quest-item p {
+    color: #aab5c8;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+ 
+.quest-item small {
+    color: #eebd61;
+}
+ 
+.quest-tag {
+    color: #eebd61;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+ 
+.quest-item > span {
+    font-size: 30px;
+}
+ 
+.quest-start {
+    width: 100%;
+    margin-top: 15px;
+}
+ 
+ 
+/* =========================================
+   LEARNING ZONE
+========================================= */
+ 
+.learning-container,
+.quiz-container {
+    max-width: 950px;
+    padding: 35px 25px;
+    margin: auto;
+}
+ 
+.learning-header,
+.quiz-heading {
+    text-align: center;
+    margin: 35px 0;
+}
+ 
+.learning-header h1,
+.quiz-heading h1 {
+    color: #f4c66a;
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 15px 0;
+}
+ 
+.learning-header p,
+.quiz-heading p {
+    color: #aab5c8;
+}
+ 
+.lesson-card,
+.quiz-card {
+    background: #ffffff09;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    padding: 35px;
+}
+ 
+.lesson-label {
+    color: #eebd61;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+ 
+.lesson-card h2 {
+    font-size: 27px;
+    margin: 20px 0;
+}
+ 
+.lesson-card h3 {
+    margin: 25px 0 12px;
+}
+ 
+.lesson-card p {
+    color: #c1c8d8;
+    line-height: 1.9;
+    margin: 12px 0;
+}
+ 
+.formula-box {
+    background: #0b1020;
+    border: 1px solid #eebd6150;
+    border-radius: 8px;
+    text-align: center;
+    padding: 25px;
+    margin: 20px 0;
+    color: #f4c66a;
+    font-size: 27px;
+    font-weight: bold;
+}
+ 
+.formula-box small {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+}
+ 
+.example-box {
+    background: #ffffff08;
+    border-radius: 8px;
+    padding: 22px;
+    margin-top: 30px;
+}
+ 
+.answer-text {
+    color: #77dba2;
+}
+ 
+.lesson-tip {
+    background: #eebd6115;
+    border-left: 3px solid #eebd61;
+    padding: 18px;
+    margin: 25px 0;
+    line-height: 1.8;
+    color: #e8d8b4;
+}
+ 
+.learning-start {
+    width: 100%;
+    margin-top: 20px;
+}
+ 
+ 
+/* =========================================
+   INTERACTIVE TABLE AND GRAPH DEMO
+========================================= */
+ 
+.table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+ 
+.value-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 460px;
+    background: #0b1020;
+}
+ 
+.value-table th,
+.value-table td {
+    border: 1px solid #ffffff25;
+    padding: 12px;
+    text-align: center;
+    color: #c1c8d8;
+}
+ 
+.value-table th {
+    color: #f4c66a;
+    background: #ffffff0b;
+}
+ 
+.interactive-example {
+    background: #ffffff08;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    padding: 22px;
+    margin: 25px 0;
+}
+ 
+.interactive-example h3 {
+    margin-top: 0;
+}
+ 
+.interactive-example label {
+    display: block;
+    color: #c1c8d8;
+    margin: 15px 0 8px;
+}
+ 
+.interactive-example input[type="range"] {
+    width: 100%;
+    accent-color: #eebd61;
+    cursor: pointer;
+}
+ 
+.interactive-example strong {
+    color: #f4c66a;
+}
+ 
+.hint-text {
+    color: #9eabc2;
+    font-size: 13px;
+}
+ 
+ 
+/* =========================================
+   QUIZ
+========================================= */
+ 
+.quiz-card {
+    max-width: 750px;
+    margin: auto;
+}
+ 
+.quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    color: #eebd61;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+ 
+.progress-track {
+    height: 7px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+ 
+#quiz-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #eebd61;
+    transition: width .3s;
+}
+ 
+#question-text {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+ 
+.answer-options {
+    display: grid;
+    gap: 12px;
+}
+ 
+.answer-option {
+    padding: 17px;
+    background: #ffffff08;
+    border: 1px solid #ffffff30;
+    border-radius: 8px;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+}
+ 
+.answer-option:hover:not(:disabled) {
+    border-color: #eebd61;
+    background: #eebd6115;
+}
+ 
+.answer-option.correct {
+    border-color: #77dba2;
+    background: #77dba220;
+}
+ 
+.answer-option.wrong {
+    border-color: #ef7777;
+    background: #ef777720;
+}
+ 
+.answer-option:disabled {
+    cursor: default;
+}
+ 
+#quiz-feedback {
+    margin-top: 20px;
+    line-height: 1.8;
+    color: #c1c8d8;
+    min-height: 25px;
+    overflow-wrap: anywhere;
+}
+ 
+ 
+/* =========================================
+   RESULT SCREEN
+========================================= */
+ 
+.result-container {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+ 
+.result-icon {
+    font-size: 85px;
+    margin-bottom: 20px;
+}
+ 
+.result-container h1 {
+    color: #f4c66a;
+    margin: 20px 0;
+}
+ 
+.result-container p {
+    color: #aab5c8;
+    line-height: 1.8;
+}
+ 
+.result-score {
+    background: #ffffff0c;
+    border: 1px solid #eebd6150;
+    padding: 25px 55px;
+    border-radius: 10px;
+    margin: 30px 0;
+}
+ 
+.result-score span {
+    color: #aab5c8;
+    font-size: 12px;
+}
+ 
+.result-score h2 {
+    color: #f4c66a;
+    font-size: 38px;
+    margin-top: 10px;
+}
+ 
+ 
+/* =========================================
+   RESPONSIVE
+========================================= */
+ 
+@media (max-width: 850px) {
+    .world-grid {
+        grid-template-columns: 1fr;
+    }
+ 
+    .hero {
+        padding: 50px 7%;
+    }
+ 
+    .navbar,
+    .game-navbar {
+        padding: 22px 5%;
+    }
+}
+ 
+@media (max-width: 750px) {
+    .adventure-layout {
+        grid-template-columns: 1fr;
+    }
+ 
+    .quest-container,
+    .learning-container,
+    .quiz-container {
+        padding: 20px 16px;
+    }
+ 
+    .lesson-card,
+    .quiz-card {
+        padding: 22px;
+    }
+ 
+    .quest-panel,
+    .npc-panel {
+        padding: 22px;
+    }
+}
+ 
+@media (max-width: 600px) {
+    #question-text {
+        font-size: 19px;
+    }
+}
+ 
+@media (max-width: 500px) {
+    .nav-label {
+        display: none;
+    }
+ 
+    .player-info {
+        gap: 10px;
+        font-size: 11px;
+    }
+ 
+    .hero-footer {
+        gap: 12px;
+    }
+ 
+    .map-heading h1 {
+        font-size: 28px;
+    }
+}
+ 
+ 
+/* =========================================
+   UPDATE: UTILITIES, WORLDS, QUEST STATES
+========================================= */
+ 
+[hidden] {
+    display: none !important;
+}
+ 
+:focus-visible {
+    outline: 2px solid #f4c66a;
+    outline-offset: 3px;
+}
+ 
+.link-btn {
+    background: none;
+    border: none;
+    color: #9ba7bd;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: underline;
+    padding: 0;
+}
+ 
+.link-btn:hover {
+    color: #f4c66a;
+}
+ 
+.world-card.forest   { border-top: 3px solid #77dba2; }
+.world-card.mountain { border-top: 3px solid #ef7777; }
+.world-card.ocean    { border-top: 3px solid #6cc3f0; }
+ 
+.world-status.done {
+    color: #f4c66a;
+}
+ 
+.quest-item.available {
+    cursor: pointer;
+}
+ 
+.quest-item.available:hover,
+.quest-item.done:hover {
+    border-color: #eebd61;
+    background: #eebd6112;
+}
+ 
+.quest-item.done {
+    cursor: pointer;
+    border-color: #77dba260;
+}
+ 
+.quest-item.locked {
+    opacity: .55;
+}
+ 
+.quest-item.done small {
+    color: #77dba2;
+}
+ 
+ 
+/* =========================================
+   UPDATE: CANVAS GRAPHS AND PUZZLES
+========================================= */
+ 
+.plot-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 15px 0;
+    background: #0b1020;
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+}
+ 
+#question-visual:empty {
+    display: none;
+}
+ 
+.answer-options.graph-options {
+    grid-template-columns: repeat(2, 1fr);
+}
+ 
+.answer-option.graph-option {
+    position: relative;
+    padding: 10px;
+}
+ 
+.graph-option .plot-canvas {
+    margin: 0;
+    border-radius: 6px;
+}
+ 
+.graph-letter {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 1;
+    color: #f4c66a;
+    font-weight: 800;
+    font-size: 14px;
+}
+ 
+.area-controls {
+    margin-bottom: 15px;
+}
+ 
+.area-controls label {
+    display: block;
+    color: #c1c8d8;
+    margin: 10px 0 8px;
+}
+ 
+.area-controls strong {
+    color: #f4c66a;
+}
+ 
+.area-controls input[type="range"] {
+    width: 100%;
+    accent-color: #eebd61;
+    cursor: pointer;
+}
+ 
+.area-controls p {
+    color: #c1c8d8;
+    margin: 12px 0;
+}
+ 
+.area-controls button {
+    width: 100%;
+}
+ 
+ 
+/* =========================================
+   UPDATE: BOSS BATTLE
+========================================= */
+ 
+.boss-panel {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    padding: 18px 22px;
+    background: #ef777712;
+    border: 1px solid #ef777760;
+    border-radius: 10px;
+}
+ 
+.boss-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #f1a0a0;
+}
+ 
+.boss-bar {
+    height: 10px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+ 
+#boss-hp-fill {
+    height: 100%;
+    width: 100%;
+    background: #ef7777;
+    transition: width .4s;
+}
+ 
+#quiz-feedback.good { color: #77dba2; }
+#quiz-feedback.bad  { color: #f1a0a0; }
+ 
+ 
+/* =========================================
+   UPDATE: RESULT, TOAST
+========================================= */
+ 
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+ 
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 20;
+    max-width: calc(100% - 32px);
+    padding: 14px 22px;
+    background: #1b2340;
+    border: 1px solid #f4c66a;
+    border-radius: 8px;
+    color: #f4c66a;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+    transition: opacity .3s, transform .3s;
+}
+ 
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+ 
+@media (max-width: 500px) {
+    .answer-options.graph-options {
+        grid-template-columns: 1fr;
+    }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
