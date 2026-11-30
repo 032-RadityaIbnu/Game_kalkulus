@@ -181,7 +181,7 @@ function drawPlot(canvas, cfg) {
 
     if (!cfg.compact) {
         ctx.fillStyle = "#9ba7bd";
-        ctx.font = "13px 'Segoe UI', sans-serif";
+        ctx.font = "13px 'Atkinson Hyperlegible', 'Segoe UI', sans-serif";
         ctx.fillText("x", W - pad - 10, axisY - 8);
         ctx.fillText("y", axisX + 8, pad + 10);
     }
@@ -1122,7 +1122,12 @@ function showScreen(screenId) {
     if (screenId === "quest-screen") renderQuestScreen();
 
     refreshXP();
-    window.scrollTo(0, 0);
+
+    // Lenis (jika aktif) menahan scroll native, jadi reset lewat Lenis
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo(0, 0);
+
+    window.dispatchEvent(new CustomEvent("screenchange", { detail: { screenId } }));
 
     return true;
 }
@@ -1572,6 +1577,8 @@ function renderQuestion() {
             : "NEXT QUESTION →";
 
     updateBossUI();
+
+    window.dispatchEvent(new CustomEvent("questionrender"));
 }
 
 

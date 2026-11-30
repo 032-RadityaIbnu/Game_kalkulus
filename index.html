@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculus Quest - Adventure Begins</title>
+
+    <!-- Terapkan tema tersimpan sebelum render agar tidak berkedip (default: night) -->
+    <script>
+        (function () {
+            var theme = "night";
+            try { if (localStorage.getItem("calculusTheme") === "day") theme = "day"; } catch (e) {}
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +24,14 @@
 
         <nav class="navbar">
             <div class="logo">✦ CALCULUS QUEST</div>
-            <div class="nav-label">EDUCATIONAL RPG</div>
+            <div class="nav-actions">
+                <div class="nav-label">EDUCATIONAL RPG</div>
+                <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="Ganti ke mode siang" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                    <span class="theme-text">DAY MODE</span>
+                </button>
+            </div>
         </nav>
 
         <section class="hero">
@@ -60,6 +77,11 @@
             <div class="player-info">
                 <span class="level-display">⚔ ADVENTURER</span>
                 <span class="xp-display">⭐ 0 XP</span>
+                <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="Ganti ke mode siang" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                    <span class="theme-text">DAY MODE</span>
+                </button>
             </div>
         </nav>
 
@@ -85,7 +107,7 @@
     <div id="guide-modal" class="modal"
         role="dialog" aria-modal="true" aria-labelledby="guide-title">
 
-        <div class="modal-content">
+        <div class="modal-content" data-lenis-prevent>
 
             <h2 id="guide-title">HOW TO PLAY</h2>
 
@@ -113,7 +135,7 @@
     <div id="message-modal" class="modal"
         role="dialog" aria-modal="true" aria-labelledby="message-title">
 
-        <div class="modal-content">
+        <div class="modal-content" data-lenis-prevent>
 
             <h2 id="message-title"></h2>
 
@@ -140,6 +162,11 @@
             <div class="player-info">
                 <span class="level-display">⚔ ADVENTURER</span>
                 <span class="xp-display">⭐ 0 XP</span>
+                <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="Ganti ke mode siang" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                    <span class="theme-text">DAY MODE</span>
+                </button>
             </div>
         </nav>
 
@@ -211,6 +238,11 @@
 
             <div class="player-info">
                 <span>⭐ <span id="learning-xp">0</span> XP</span>
+                <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="Ganti ke mode siang" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                    <span class="theme-text">DAY MODE</span>
+                </button>
             </div>
         </nav>
 
@@ -256,6 +288,11 @@
             <div class="player-info">
                 <span id="quiz-world-label">⚔ LIMIT CHALLENGE</span>
                 <span class="xp-display">⭐ 0 XP</span>
+                <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="Ganti ke mode siang" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                    <span class="theme-text">DAY MODE</span>
+                </button>
             </div>
 
         </nav>
@@ -377,7 +414,15 @@
     </main>
 
 
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+
+    <!-- Game + efek -->
     <script src="script.js"></script>
+    <script src="effects.js"></script>
 
 </body>
 </html>
