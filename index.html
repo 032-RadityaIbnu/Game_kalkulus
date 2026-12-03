@@ -15,9 +15,14 @@
     </script>
 
     <!-- KaTeX: penulisan rumus matematika -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800;900&family=Saira:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
 
@@ -26,9 +31,8 @@
         <div class="overlay"></div>
 
         <nav class="navbar">
-            <div class="logo">✦ CALCULUS QUEST</div>
+            <div class="logo">lim | dy | dx | ∫</div>
             <div class="nav-actions">
-                <div class="nav-label">EDUCATIONAL RPG</div>
                 <button type="button" class="theme-toggle" data-theme-toggle
                     aria-label="Ganti ke mode siang" aria-pressed="false">
                     <span class="theme-icon" aria-hidden="true">☀</span>
@@ -39,18 +43,17 @@
 
         <section class="hero">
             <div class="hero-content">
-                <span class="eyebrow">AN EPIC MATHEMATICAL ADVENTURE</span>
-
-                <h1>THE WORLD<br>OF <span>CALCULUS</span></h1>
+                <span class="hero-judul">
+                <h1 style="color:goldenrod">THE WORLD<br>OF <span class="doto">CALCULUS</span></h1>
 
                 <p>
                     Sebuah petualangan untuk memulihkan dunia melalui
-                    kekuatan Limit, Derivatives, dan Integral.
+                    kekuatan <b>Limit, Derivatives, dan Integral.</b>
                 </p>
 
                 <div class="hero-buttons">
                     <button class="primary-btn" onclick="startGame()">
-                        START ADVENTURE →
+                        START ADVENTURE
                     </button>
 
                     <button class="secondary-btn" onclick="showGuide()">
@@ -59,10 +62,10 @@
                 </div>
 
                 <div class="hero-footer">
-                    <span>✦ 3 MYSTICAL WORLDS</span>
-                    <span>✦ 9 QUESTS</span>
-                    <span>✦ 90 CHALLENGES</span>
-                    <button class="link-btn" onclick="resetProgress()">
+                    <span> 3 MYSTICAL WORLDS</span>
+                    <span> 9 QUESTS</span>
+                    <span> 90 CHALLENGES</span>
+                    <button style="color:red" class="link-btn" onclick="resetProgress()">
                         RESET PROGRESS
                     </button>
                 </div>
@@ -75,7 +78,7 @@
     <main id="world-map" class="screen">
 
         <nav class="game-navbar">
-            <div class="logo">✦ CALCULUS QUEST</div>
+            <div class="logo">lim | dy | dx | ∫</div>
 
             <div class="player-info">
                 <span class="level-display">⚔ ADVENTURER</span>
@@ -91,8 +94,8 @@
         <section class="map-container">
 
             <div class="map-heading">
-                <span class="eyebrow">CHOOSE YOUR DESTINATION</span>
-                <h1>THE THREE WORLDS</h1>
+                <span class="eyebrow" style="font-size:1.6rem; font-style:italic"><b>CHOOSE YOUR DESTINATION</b></span>
+                <h1 style="font-size: 6rem; font-family: fantasy; letter-spacing:8px;">THE THREE WORLDS</h1>
                 <p>Setiap perjalanan dimulai dengan satu langkah.</p>
             </div>
 
@@ -161,7 +164,7 @@
     <main id="quest-screen" class="screen">
 
         <nav class="game-navbar">
-            <div class="logo">✦ CALCULUS QUEST</div>
+            <div class="logo">lim | dy | dx | ∫</div>
 
             <div class="player-info">
                 <span class="level-display">⚔ ADVENTURER</span>
@@ -183,7 +186,7 @@
             <div class="quest-header">
 
                 <span class="eyebrow" id="quest-world">
-                    WORLD 01
+                    WORLD #1
                 </span>
 
                 <h1 id="quest-title">LIMIT FOREST</h1>
@@ -238,7 +241,7 @@
     <main id="learning-screen" class="screen">
 
         <nav class="game-navbar">
-            <div class="logo">✦ CALCULUS QUEST</div>
+            <div class="logo">lim | dy | dx | ∫</div>
 
             <div class="player-info">
                 <span>⭐ <span id="learning-xp">0</span> XP</span>

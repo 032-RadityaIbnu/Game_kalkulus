@@ -355,7 +355,7 @@ const WORLDS = {
     // WORLD 01 - LIMIT FOREST
     // -----------------------------------------
     limit: {
-        number: "WORLD 01",
+        number: "WORLD #1",
         title: "LIMIT FOREST",
         icon: "🌲",
         theme: "forest",
@@ -366,7 +366,7 @@ const WORLDS = {
         trial: "FOREST TRIAL",
         challenge: "LIMIT CHALLENGE",
         dialogue:
-            "Welcome, adventurer! Our forest has lost its mathematical balance. Master the power of limits to restore it.",
+            '"Welcome, adventurer! Our forest has lost its mathematical balance. Master the power of limits to restore it."',
         victory:
             "The forest breathes again! You have mastered limits. Go on, the Derivative Mountains are waiting for you.",
 
@@ -430,7 +430,7 @@ const WORLDS = {
                         <h3 class="answer-text">Answer = 4</h3>
                     </div>
 
-                    <div class="lesson-tip">💡 <strong>Remember:</strong> Jika fungsi kontinu pada titik tersebut (dan penyebut tidak nol), kita dapat menghitung limit dengan substitusi langsung.</div>
+                    <div class="lesson-tip"> <strong>Ingat:</strong> Jika fungsi kontinu pada titik tersebut (dan penyebut tidak nol), kita dapat menghitung limit dengan substitusi langsung.</div>
                 `,
 
                 questions: [
@@ -588,7 +588,7 @@ const WORLDS = {
                         <h3 class="answer-text">Answer = 4</h3>
                     </div>
 
-                    <div class="lesson-tip">💡 <strong>Remember:</strong> Limit kiri harus sama dengan limit kanan agar limit dua sisi ada. Untuk fungsi bercabang, hitung kedua sisi secara terpisah.</div>
+                    <div class="lesson-tip"><strong>Ingat:</strong> Limit kiri harus sama dengan limit kanan agar limit dua sisi ada. Untuk fungsi bercabang, hitung kedua sisi secara terpisah.</div>
                 `,
 
                 onRender: () => updateApproachDemo(2.5),
@@ -778,7 +778,7 @@ const WORLDS = {
     // WORLD 02 - DERIVATIVE MOUNTAINS
     // -----------------------------------------
     derivative: {
-        number: "WORLD 02",
+        number: "WORLD #2",
         title: "DERIVATIVE MOUNTAINS",
         icon: "🌋",
         theme: "mountain",
@@ -870,7 +870,7 @@ const WORLDS = {
 
                     </div>
 
-                    <div class="lesson-tip">💡 <strong>Remember:</strong> Turunkan setiap suku satu per satu: pangkat turun menjadi pengali, lalu pangkat dikurangi 1. Jabarkan dulu bentuk perkalian sederhana seperti $(x+1)(x-3)$.</div>
+                    <div class="lesson-tip"><strong>Ingat:</strong> Turunkan setiap suku satu per satu: pangkat turun menjadi pengali, lalu pangkat dikurangi 1. Jabarkan dulu bentuk perkalian sederhana seperti $(x+1)(x-3)$.</div>
                 `,
 
                 onRender: () => updateTangentDemo(1),
@@ -978,7 +978,7 @@ const WORLDS = {
                         <b>bentuk, tanda, dan titik nol</b>, bukan tinggi grafiknya.
                     </p>
 
-                    <div class="lesson-tip">💡 <strong>Remember:</strong> Cek tanda kemiringan di beberapa titik, misalnya saat x negatif, x = 0, dan x positif. Cari juga di mana $f$ mendatar: di sanalah $f'$ memotong sumbu $x$.</div>
+                    <div class="lesson-tip"><strong>Ingat:</strong> Cek tanda kemiringan di beberapa titik, misalnya saat x negatif, x = 0, dan x positif. Cari juga di mana $f$ mendatar: di sanalah $f'$ memotong sumbu $x$.</div>
                 `,
 
                 onRender: () => drawPlot($("lesson-canvas"), {
@@ -1260,7 +1260,7 @@ const WORLDS = {
     // WORLD 03 - INTEGRAL KINGDOM
     // -----------------------------------------
     integral: {
-        number: "WORLD 03",
+        number: "WORLD #3",
         title: "INTEGRAL KINGDOM",
         icon: "💎",
         theme: "ocean",
@@ -1322,7 +1322,7 @@ const WORLDS = {
                         <h3 class="answer-text">F(x) = x² + 1</h3>
                     </div>
 
-                    <div class="lesson-tip">💡 <strong>Remember:</strong> Cek jawabanmu dengan menurunkan hasil integral. Kamu harus kembali ke fungsi semula. Jika integran berbentuk pecahan atau perkalian, sederhanakan atau jabarkan dulu.</div>
+                    <div class="lesson-tip"><strong>Ingat</strong> Cek jawabanmu dengan menurunkan hasil integral. Kamu harus kembali ke fungsi semula. Jika integran berbentuk pecahan atau perkalian, sederhanakan atau jabarkan dulu.</div>
                 `,
 
                 questions: [
@@ -1713,7 +1713,7 @@ function refreshXP() {
     });
 
     document.querySelectorAll(".level-display").forEach(element => {
-        element.textContent = `⚔ LV ${level} ${LEVEL_TITLES[level - 1]}`;
+        element.textContent = `LV ${level}: ${LEVEL_TITLES[level - 1]}`;
     });
 
     const learningXP = $("learning-xp");
@@ -1846,13 +1846,13 @@ function renderWorldMap() {
             ? `✓ COMPLETED · ${doneCount}/${world.quests.length} QUESTS`
             : unlocked
                 ? `AVAILABLE · ${doneCount}/${world.quests.length} QUESTS`
-                : "🔒 LOCKED";
+                : "<b>LOCKED !</b>";
 
         const buttonLabel = complete
             ? "REVISIT WORLD →"
             : unlocked
                 ? "EXPLORE WORLD →"
-                : `COMPLETE WORLD 0${index} FIRST`;
+                : `COMPLETE WORLD #${index} FIRST`;
 
         const card = document.createElement("article");
 
@@ -2139,7 +2139,7 @@ function beginQuiz() {
 function leaveQuiz() {
 
     const sure = confirm(
-        "Keluar dari tantangan? Progres kuis ini akan hilang."
+        "Progres kuis ini akan hilang. Keluar dari tantangan?"
     );
 
     if (sure) backToQuest();
@@ -2199,6 +2199,100 @@ function renderStars() {
     );
 }
 
+let starAudioCtx = null;
+
+function playStarBreakSound() {
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!starAudioCtx) starAudioCtx = new AudioContextClass();
+        if (starAudioCtx.state === "suspended") starAudioCtx.resume();
+
+        const now = starAudioCtx.currentTime;
+
+        // Master volume agar suara pecahnya jelas tapi tidak terlalu berisik
+        const masterGain = starAudioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.22, now);
+        masterGain.connect(starAudioCtx.destination);
+
+        // 1. Suara hentakan awal ("KRAK" saat bintang mulai retak)
+        const impactOsc = starAudioCtx.createOscillator();
+        const impactGain = starAudioCtx.createGain();
+        impactOsc.type = "triangle";
+        impactOsc.frequency.setValueAtTime(220, now);
+        impactOsc.frequency.exponentialRampToValueAtTime(55, now + 0.06);
+
+        impactGain.gain.setValueAtTime(0.45, now);
+        impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+        impactOsc.connect(impactGain);
+        impactGain.connect(masterGain);
+        impactOsc.start(now);
+        impactOsc.stop(now + 0.065);
+
+        // 2. Suara retakan & gesekan pecahan kasar (High-pass noise putus-putus)
+        const duration = 0.24;
+        const bufferSize = Math.floor(starAudioCtx.sampleRate * duration);
+        const buffer = starAudioCtx.createBuffer(1, bufferSize, starAudioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+            const t = i / bufferSize;
+            // Buat pola retakan beruntun (crackle) yang cepat memudar
+            const crackle = Math.random() > 0.35 ? (Math.random() * 2 - 1) : 0;
+            data[i] = crackle * Math.pow(1 - t, 2.2);
+        }
+
+        const noise = starAudioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const highpass = starAudioCtx.createBiquadFilter();
+        highpass.type = "highpass";
+        highpass.frequency.setValueAtTime(2600, now);
+
+        const noiseGain = starAudioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.65, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(highpass);
+        highpass.connect(noiseGain);
+        noiseGain.connect(masterGain);
+        noise.start(now);
+
+        // 3. Denting 12 serpihan kristal kecil yang berjatuhan secara acak
+        const shardCount = 12;
+        for (let i = 0; i < shardCount; i++) {
+            // Waktu jatuh tiap serpihan menyebar dari 0.01s sampai 0.22s
+            const delay = 0.01 + Math.random() * 0.21;
+            const start = now + delay;
+            const shardDur = 0.025 + Math.random() * 0.045;
+
+            const osc = starAudioCtx.createOscillator();
+            const gain = starAudioCtx.createGain();
+
+            // Frekuensi tinggi acak (2500 Hz - 6800 Hz) khas pecahan kaca kecil
+            const freq = 2500 + Math.random() * 4300;
+            osc.type = i % 2 === 0 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, start);
+            osc.frequency.exponentialRampToValueAtTime(freq * 0.85, start + shardDur);
+
+            // Serpihan awal lebih keras, serpihan akhir makin pelan
+            const vol = (0.28 * (1 - delay / 0.25)) + 0.04;
+            gain.gain.setValueAtTime(vol, start);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + shardDur);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(start);
+            osc.stop(start + shardDur + 0.005);
+        }
+    } catch (error) {
+        // Abaikan jika browser tidak mendukung audio
+    }
+}
+
 // Dipanggil tepat satu kali per jawaban salah (dijaga oleh session.answered).
 function loseStar() {
 
@@ -2207,12 +2301,46 @@ function loseStar() {
     session.stars--;
     session.wrong++;
 
+    playStarBreakSound();
+
     const box = $("quiz-stars");
     const star = Array.from(box.children)[session.stars];
 
     if (star) {
-        star.className = "star lost breaking";
+        star.className = "star lost";
         star.textContent = "☆";
+
+        // Belahan kiri dan kanan bintang yang terpisah dan jatuh
+        const leftShard = document.createElement("span");
+        leftShard.className = "star-shard left";
+        leftShard.textContent = "★";
+
+        const rightShard = document.createElement("span");
+        rightShard.className = "star-shard right";
+        rightShard.textContent = "★";
+
+        star.append(leftShard, rightShard);
+
+        // 4 titik serpihan kecil yang memencar
+        [
+            { dx: "-14px", dy: "-12px" },
+            { dx: "14px",  dy: "-10px" },
+            { dx: "-10px", dy: "14px"  },
+            { dx: "12px",  dy: "14px"  }
+        ].forEach(({ dx, dy }) => {
+            const spark = document.createElement("span");
+            spark.className = "star-spark";
+            spark.style.setProperty("--dx", dx);
+            spark.style.setProperty("--dy", dy);
+            star.appendChild(spark);
+        });
+
+        // Hapus elemen pecahan dari DOM setelah animasi selesai
+        setTimeout(() => {
+            leftShard.remove();
+            rightShard.remove();
+            star.querySelectorAll(".star-spark").forEach(el => el.remove());
+        }, 800);
     }
 
     box.setAttribute(
@@ -2228,6 +2356,7 @@ function loseStar() {
 
     if (session.stars <= 0) session.failed = true;
 }
+
 
 function renderQuestion() {
 
