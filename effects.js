@@ -139,7 +139,15 @@
         }
 
         // pembaca layar membaca judul utuh, bukan kata per kata
-        el.setAttribute("aria-label", el.textContent.trim());
+        // (rumus KaTeX diganti kode TeX-nya agar tidak terbaca ganda)
+        const labelClone = el.cloneNode(true);
+
+        labelClone.querySelectorAll(".katex").forEach(math => {
+            const tex = math.querySelector('annotation[encoding="application/x-tex"]');
+            math.replaceWith(document.createTextNode(tex ? tex.textContent : ""));
+        });
+
+        el.setAttribute("aria-label", labelClone.textContent.trim());
 
         const walk = node => {
 
@@ -171,6 +179,21 @@
                     });
 
                     node.replaceChild(fragment, child);
+
+                } else if (child.nodeType === Node.ELEMENT_NODE &&
+                           child.classList.contains("katex")) {
+
+                    // rumus matematika dianimasikan utuh, jangan dipecah per huruf
+                    const word = document.createElement("span");
+                    const inner = document.createElement("span");
+
+                    word.className = "word word-math";
+                    word.setAttribute("aria-hidden", "true");
+                    inner.className = "word-inner";
+
+                    node.replaceChild(word, child);
+                    word.appendChild(inner);
+                    inner.appendChild(child);
 
                 } else if (child.nodeType === Node.ELEMENT_NODE &&
                            child.tagName !== "BR") {
@@ -231,6 +254,7 @@
         ".hero-footer",
         ".result-container p",
         ".result-score",
+        ".result-stats",
         ".result-actions"
     ].join(",");
 

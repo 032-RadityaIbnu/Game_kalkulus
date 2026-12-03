@@ -726,6 +726,8 @@ button:disabled {
 .quiz-progress {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     color: var(--gold-text);
     font-size: 13px;
     margin-bottom: 15px;
@@ -1272,4 +1274,184 @@ h3     { font-weight: 700; }
 .formula-box small {
     font-family: var(--font-body);
     font-weight: 400;
+}
+
+
+/* =========================================
+   MATH RENDERING (KaTeX)
+========================================= */
+
+.katex {
+    font-size: 1.1em;
+    white-space: nowrap;
+}
+
+.katex-display {
+    margin: 0;
+    padding: 4px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.formula-box .katex {
+    font-size: .9em;
+}
+
+.formula-box {
+    overflow-x: auto;
+}
+
+.formula-box small .katex {
+    font-size: 1em;
+}
+
+.lesson-card h3 .katex,
+.example-box h3 .katex {
+    font-size: 1em;
+}
+
+/* rumus tidak boleh terpotong oleh pembungkus animasi kata */
+.word.word-math {
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+}
+
+#question-text,
+#quiz-feedback {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+#question-text {
+    padding: .15em 0;
+}
+
+.answer-option:not(.graph-option) {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.answer-option .opt-letter {
+    font-weight: 700;
+    color: var(--gold-text);
+    flex: none;
+}
+
+.answer-option .katex {
+    font-size: 1.2em;
+}
+
+#quiz-feedback .katex {
+    font-size: 1.1em;
+}
+
+.math-fallback {
+    font-family: monospace;
+}
+
+@media (max-width: 600px) {
+    .katex {
+        font-size: 1em;
+    }
+
+    .answer-option .katex {
+        font-size: 1.1em;
+    }
+
+    .formula-box .katex {
+        font-size: .8em;
+    }
+}
+
+
+/* =========================================
+   5-STAR LIFE SYSTEM
+========================================= */
+
+.quiz-stars,
+.result-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+}
+
+.quiz-stars {
+    font-size: 22px;
+}
+
+.star {
+    display: inline-block;
+    color: var(--gold-text);
+    text-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.5);
+    transition: color .3s ease, text-shadow .3s ease;
+}
+
+.star.lost {
+    color: rgb(var(--ink) / 0.3);
+    text-shadow: none;
+}
+
+.star.breaking {
+    animation: starBreak .8s ease-out;
+}
+
+@keyframes starBreak {
+    0%   { transform: scale(1);              color: var(--gold-text); }
+    20%  { transform: scale(1.7) rotate(-20deg); color: var(--red); }
+    45%  { transform: scale(.7)  rotate(18deg);  color: var(--red); }
+    70%  { transform: scale(1.15) rotate(-8deg); color: var(--red-soft); }
+    100% { transform: scale(1)   rotate(0);      }
+}
+
+.quiz-card.star-hit {
+    animation: starHit .6s ease-out;
+}
+
+@keyframes starHit {
+    0%   { box-shadow: 0 0 0 0 rgb(var(--red-rgb) / 0.7); border-color: var(--red); }
+    100% { box-shadow: 0 0 0 18px rgb(var(--red-rgb) / 0); }
+}
+
+.star-loss-note {
+    color: var(--red-soft);
+    font-weight: 700;
+}
+
+.result-stats {
+    margin: -10px 0 30px;
+}
+
+.result-stars {
+    font-size: 34px;
+    gap: 8px;
+}
+
+.result-stats p {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    letter-spacing: .5px;
+}
+
+@media (max-width: 600px) {
+    .quiz-stars {
+        font-size: 18px;
+        gap: 2px;
+    }
+
+    .result-stars {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star.breaking,
+    .quiz-card.star-hit {
+        animation: none !important;
+    }
 }
