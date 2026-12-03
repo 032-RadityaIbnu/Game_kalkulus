@@ -84,6 +84,8 @@
     --hero-grad: linear-gradient(90deg, rgba(236,233,228,.96), rgba(236,233,228,.5));
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+
 /* transisi warna halus saat tema diganti */
 html.theme-switching,
 html.theme-switching *,
@@ -232,8 +234,36 @@ button:disabled {
     padding: 60px 10%;
 }
 
+#main-menu h1 {
+    font-size:8rem;
+    font-family: 'Saira', sans-serif;
+    letter-spacing:2px;
+}
+
+.doto {
+  font-family: "Doto", sans-serif;
+  background: linear-gradient(
+        90deg,
+        var(--gold-text),
+        var(--green),
+        var(--blue),
+        var(--gold-text)
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: dynamicCalculusColor 6s ease infinite;
+}
+
+@keyframes dynamicCalculusColor {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 .hero-content {
-    max-width: 650px;
+    max-width: 850px;
 }
 
 .hero h1 {
@@ -243,8 +273,18 @@ button:disabled {
     font-weight: 900;
 }
 
-.hero h1 span {
-    color: var(--gold-text);
+.hero h1 .doto {
+    font-family: "Doto", sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    animation: calculusColorCycle 4s ease-in-out infinite;
+}
+
+@keyframes calculusColorCycle {
+    0%, 100% { color: red; }
+    33%      { color: rgb(255, 133, 96); }
+    66%      { color: rgb(245, 46, 105) }
 }
 
 .hero p {
@@ -281,7 +321,7 @@ button:disabled {
         radial-gradient(
             ellipse at top,
             var(--bg-glow),
-            var(--bg) 65%
+            var(--bg) 45%
         );
 }
 
@@ -439,6 +479,14 @@ button:disabled {
     margin: auto;
 }
 
+.quest-header h1 {
+    text-align: center;
+    margin: 35px 0;
+    color:white;
+    font-family:fantasy;
+    letter-spacing: 7px;
+}
+
 .quest-header {
     text-align: center;
     margin: 35px 0;
@@ -495,10 +543,10 @@ button:disabled {
     margin-top: 25px;
     padding: 20px;
     background: var(--inset);
-    border-left: 3px solid var(--gold-text);
     text-align: left;
     border-radius: 6px;
     line-height: 1.8;
+    font-style:italic;
     color: var(--text-soft);
 }
 
@@ -932,17 +980,13 @@ button:disabled {
     color: var(--text-muted);
     font-size: 11px;
     letter-spacing: 1px;
-    text-decoration: underline;
+    text-decoration: bold;
     padding: 0;
 }
 
 .link-btn:hover {
     color: var(--gold-text);
 }
-
-.world-card.forest   { border-top: 3px solid var(--green); }
-.world-card.mountain { border-top: 3px solid var(--red); }
-.world-card.ocean    { border-top: 3px solid var(--blue); }
 
 .world-status.done {
     color: var(--gold-text);
@@ -1157,19 +1201,20 @@ button:disabled {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 8px 8px;
     font-family: inherit;
     font-size: 12px;
     letter-spacing: 1.5px;
     color: var(--gold-text);
     background: rgb(var(--ink) / 0.06);
     border: 1px solid rgb(var(--ink) / 0.19);
-    border-radius: 999px;
+    border-radius: 24px;
     white-space: nowrap;
 }
 
 .theme-toggle:hover {
     border-color: var(--gold-text);
+    border-radius: 100px;
     background: rgb(var(--gold-rgb) / 0.15);
 }
 
@@ -1181,7 +1226,7 @@ button:disabled {
 
 @media (max-width: 500px) {
     .theme-text { display: none; }
-    .theme-toggle { padding: 8px 11px; }
+    .theme-toggle { padding: 15px 15px; }
     .nav-actions { gap: 10px; }
 }
 
@@ -1385,6 +1430,7 @@ h3     { font-weight: 700; }
 }
 
 .star {
+    position: relative;
     display: inline-block;
     color: var(--gold-text);
     text-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.5);
@@ -1396,16 +1442,53 @@ h3     { font-weight: 700; }
     text-shadow: none;
 }
 
-.star.breaking {
-    animation: starBreak .8s ease-out;
+/* Belahan bintang kiri & kanan saat pecah */
+.star-shard {
+    position: absolute;
+    inset: 0;
+    color: var(--gold-text);
+    pointer-events: none;
+    user-select: none;
 }
 
-@keyframes starBreak {
-    0%   { transform: scale(1);              color: var(--gold-text); }
-    20%  { transform: scale(1.7) rotate(-20deg); color: var(--red); }
-    45%  { transform: scale(.7)  rotate(18deg);  color: var(--red); }
-    70%  { transform: scale(1.15) rotate(-8deg); color: var(--red-soft); }
-    100% { transform: scale(1)   rotate(0);      }
+.star-shard.left {
+    clip-path: polygon(0 0, 54% 0, 44% 52%, 56% 100%, 0 100%);
+    animation: shardLeft .75s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+.star-shard.right {
+    clip-path: polygon(54% 0, 100% 0, 100% 100%, 56% 100%, 44% 52%);
+    animation: shardRight .75s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+/* Serpihan kecil di sekitar bintang */
+.star-spark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--red-soft);
+    pointer-events: none;
+    animation: sparkFly .65s ease-out forwards;
+}
+
+@keyframes shardLeft {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1.15); color: var(--gold-text); opacity: 1; }
+    25%  { transform: translate(-5px, -4px) rotate(-14deg) scale(1.2); color: var(--red); opacity: 1; }
+    100% { transform: translate(-14px, 18px) rotate(-38deg) scale(0.5); color: var(--red-soft); opacity: 0; }
+}
+
+@keyframes shardRight {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1.15); color: var(--gold-text); opacity: 1; }
+    25%  { transform: translate(5px, -4px) rotate(14deg) scale(1.2); color: var(--red); opacity: 1; }
+    100% { transform: translate(14px, 18px) rotate(38deg) scale(0.5); color: var(--red-soft); opacity: 0; }
+}
+
+@keyframes sparkFly {
+    0%   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
 }
 
 .quiz-card.star-hit {
@@ -1450,7 +1533,11 @@ h3     { font-weight: 700; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .star.breaking,
+    .star-shard,
+    .star-spark {
+        display: none !important;
+    }
+
     .quiz-card.star-hit {
         animation: none !important;
     }
