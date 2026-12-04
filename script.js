@@ -2810,3 +2810,35 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshXP();
     showScreen("main-menu");
 });
+
+// =============================================
+// 16. HERO SHOWCASE CAROUSEL (6-SECOND CYCLE)
+// =============================================
+(function initHeroShowcase() {
+    const slides = document.querySelectorAll(".hero-slide");
+    if (slides.length < 2) return;
+
+    let currentIndex = 0;
+
+    setInterval(() => {
+        const currentSlide = slides[currentIndex];
+        const nextIndex = (currentIndex + 1) % slides.length;
+        const nextSlide = slides[nextIndex];
+
+        // Slide current asset out to the left
+        currentSlide.classList.remove("active");
+        currentSlide.classList.add("exit-left");
+
+        // Prepare next asset on the right, then slide it into the center
+        nextSlide.classList.remove("exit-left");
+        void nextSlide.offsetWidth; // force reflow so transition triggers cleanly
+        nextSlide.classList.add("active");
+
+        // Clean up exit class after the 0.9s CSS transition finishes
+        setTimeout(() => {
+            currentSlide.classList.remove("exit-left");
+        }, 950);
+
+        currentIndex = nextIndex;
+    }, 6000);
+})();

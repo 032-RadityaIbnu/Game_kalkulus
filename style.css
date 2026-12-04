@@ -237,7 +237,74 @@ button:disabled {
     min-height: 82vh;
     display: flex;
     align-items: center;
-    padding: 60px 10%;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 8% 60px 10%;
+}
+
+.hero-content {
+    max-width: 720px;
+    width: 100%;
+    flex: 1 1 55%;
+}
+
+/* =========================================
+   HERO RIGHT-SIDE ROTATING ASSETS
+========================================= */
+
+.hero-showcase {
+    position: relative;
+    flex: 1 1 45%;
+    max-width: 480px;
+    height: clamp(260px, 36vw, 440px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(45px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slide.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.hero-slide.exit-left {
+    opacity: 0;
+    transform: translateX(-45px);
+}
+
+.hero-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.28));
+}
+
+/* Theme matching: Night shows white assets, Day shows black assets */
+:root .asset-day,
+:root[data-theme="night"] .asset-day {
+    display: none;
+}
+
+:root[data-theme="day"] .asset-night {
+    display: none;
+}
+
+:root[data-theme="day"] .asset-day {
+    display: block;
 }
 
 #main-menu h1 {
@@ -270,11 +337,6 @@ button:disabled {
     0%   { background-position: 0% 50%; }
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
-}
-
-.hero-content {
-    max-width: 850px;
-    width: 100%;
 }
 
 .hero h1 .doto {
@@ -1466,7 +1528,27 @@ h3     { font-weight: 700; }
     }
 
     .hero {
-        padding: 45px 7%;
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding: 36px 7% 50px;
+        gap: 24px;
+    }
+
+    .hero p {
+        margin-inline: auto;
+    }
+
+    .hero-buttons,
+    .hero-footer {
+        justify-content: center;
+    }
+
+    .hero-showcase {
+        width: 100%;
+        max-width: 320px;
+        height: 220px;
+        flex: none;
     }
 
     .navbar,
@@ -1629,5 +1711,120 @@ h3     { font-weight: 700; }
     .result-actions .primary-btn,
     .result-actions .secondary-btn {
         width: 100%;
+    }
+}
+/* =========================================
+   FINAL HERO & ASSET LAYOUT OVERRIDE
+========================================= */
+
+#main-menu {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#main-menu .hero {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 0 0 8%;
+    overflow: hidden;
+}
+
+#main-menu .hero-content {
+    flex: 0 0 44%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 24px 48px 0;
+    z-index: 2;
+}
+
+#main-menu h1 {
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    letter-spacing: 1px;
+    line-height: 1.04;
+    margin: 14px 0;
+}
+
+#main-menu .hero-showcase {
+    position: relative;
+    flex: 1 1 56%;
+    width: 56%;
+    max-width: none;
+    height: auto;
+    min-height: calc(100vh - 88px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#main-menu .hero-slide {
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+/* DESKTOP IMAGE FRAMING */
+#main-menu .hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: right bottom;
+    transform: scale(1.2) translate(13%, 15%);
+    filter: brightness(1.2) contrast(1.1);
+}
+
+/* TABLET & MOBILE (<= 900px) */
+@media (max-width: 900px) {
+    #main-menu .hero {
+        flex-direction: column-reverse;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 0 0 48px 0;
+        gap: 20px;
+    }
+
+    #main-menu .hero-showcase {
+        flex: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        max-height: 52vh;
+        min-height: 240px;
+    }
+
+    #main-menu .hero-slide {
+        align-items: center;
+        justify-content: center;
+    }
+
+    #main-menu .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 25%;
+        transform: none;
+        filter: brightness(1.2) contrast(1.1);
+    }
+
+    #main-menu .hero-content {
+        flex: none;
+        max-width: 100%;
+        padding: 0 6%;
+    }
+
+    #main-menu .hero p {
+        margin-inline: auto;
+    }
+
+    #main-menu .hero-buttons,
+    #main-menu .hero-footer {
+        justify-content: center;
     }
 }
