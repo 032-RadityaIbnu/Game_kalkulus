@@ -198,11 +198,6 @@ button:disabled {
     text-align: left;
 }
 
-
-/* =========================================
-   MAIN MENU
-========================================= */
-
 #main-menu {
     position: relative;
     background-color: var(--bg);
@@ -240,9 +235,7 @@ button:disabled {
     flex: 1 1 55%;
 }
 
-/* =========================================
-   HERO RIGHT-SIDE ROTATING ASSETS
-========================================= */
+/* ========================================= */
 
 .hero-showcase {
     position: relative;
@@ -374,10 +367,7 @@ button:disabled {
     color: var(--red);
 }
 
-
-/* =========================================
-   WORLD MAP
-========================================= */
+/* ========================================= */
 
 #world-map {
     background:
@@ -488,10 +478,7 @@ button:disabled {
     color: var(--disabled-text);
 }
 
-
-/* =========================================
-   GUIDE MODAL
-========================================= */
+/* ========================================= */
 
 .modal {
     display: none;
@@ -543,10 +530,7 @@ button:disabled {
     border-radius: 5px;
 }
 
-
-/* =========================================
-   QUEST SCREEN
-========================================= */
+/* ========================================= */
 
 .quest-container {
     max-width: 1150px;
@@ -667,10 +651,7 @@ button:disabled {
     margin-top: 15px;
 }
 
-
-/* =========================================
-   LEARNING ZONE
-========================================= */
+/* ========================================= */
 
 .learning-container,
 .quiz-container {
@@ -770,10 +751,7 @@ button:disabled {
     margin-top: 20px;
 }
 
-
-/* =========================================
-   INTERACTIVE TABLE AND GRAPH DEMO
-========================================= */
+/* ========================================= */
 
 .table-wrap {
     overflow-x: auto;
@@ -833,10 +811,7 @@ button:disabled {
     font-size: 13px;
 }
 
-
-/* =========================================
-   QUIZ
-========================================= */
+/* ========================================= */
 
 .quiz-card {
     max-width: 750px;
@@ -917,10 +892,7 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
-
-/* =========================================
-   RESULT SCREEN
-========================================= */
+/* ========================================= */
 
 .result-container {
     min-height: 85vh;
@@ -969,10 +941,7 @@ button:disabled {
     margin-top: 10px;
 }
 
-
-/* =========================================
-   UPDATE: UTILITIES, WORLDS, QUEST STATES
-========================================= */
+/* ========================================= */
 
 [hidden] {
     display: none !important;
@@ -989,7 +958,6 @@ button:disabled {
     color: var(--text-muted);
     font-size: 11px;
     letter-spacing: 1px;
-    text-decoration: underline;
     padding: 0;
 }
 
@@ -1025,9 +993,7 @@ button:disabled {
 }
 
 
-/* =========================================
-   UPDATE: CANVAS GRAPHS AND PUZZLES
-========================================= */
+/* ========================================= */
 
 .plot-canvas {
     display: block;
@@ -1097,9 +1063,7 @@ button:disabled {
 }
 
 
-/* =========================================
-   UPDATE: BOSS BATTLE
-========================================= */
+/* ========================================= */
 
 .boss-panel {
     max-width: 750px;
@@ -1139,9 +1103,7 @@ button:disabled {
 #quiz-feedback.bad  { color: var(--red-soft); }
 
 
-/* =========================================
-   UPDATE: RESULT, TOAST
-========================================= */
+/* ========================================= */
 
 .result-actions {
     display: flex;
@@ -1181,9 +1143,6 @@ button:disabled {
     }
 }
 
-/* =========================================
-   UPDATE: THEME TOGGLE
-========================================= */
 
 .nav-actions {
     display: flex;
@@ -1229,9 +1188,6 @@ button:disabled {
 }
 
 
-/* =========================================
-   UPDATE: SPLIT-WORD TITLES (GSAP) + LENIS
-========================================= */
 
 .word {
     display: inline-block;
@@ -1265,9 +1221,6 @@ html.lenis body {
 }
 
 
-/* =========================================
-   UPDATE: TYPOGRAPHY
-========================================= */
 
 button,
 input {
@@ -1317,9 +1270,6 @@ h3     { font-weight: 700; }
 }
 
 
-/* =========================================
-   MATH RENDERING (KaTeX)
-========================================= */
 
 .katex {
     font-size: 1.1em;
@@ -1390,9 +1340,6 @@ h3     { font-weight: 700; }
 }
 
 
-/* =========================================
-   5-STAR LIFE SYSTEM
-========================================= */
 
 .quiz-stars,
 .result-stars {
@@ -1510,9 +1457,6 @@ h3     { font-weight: 700; }
 }
 
 
-/* =========================================
-   RESPONSIVE BREAKPOINTS
-========================================= */
 
 @media (max-width: 900px) {
     .world-grid {
@@ -1705,11 +1649,8 @@ h3     { font-weight: 700; }
         width: 100%;
     }
 }
-/* =========================================
-   FINAL HERO & ASSET LAYOUT OVERRIDE
-========================================= */
 
-#main-menu {
+#main-menu.active {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
