@@ -1,16 +1,6 @@
 "use strict";
 
-// =============================================
-// CALCULUS QUEST - MAIN GAME SYSTEM
-// 3 dunia: Limit Forest, Derivative Mountains, Integral Kingdom
-// =============================================
-
 const $ = id => document.getElementById(id);
-
-
-// =============================================
-// 1. DATA AND LOCAL STORAGE
-// =============================================
 
 const STORAGE_KEYS = {
     xp: "calculusXP",
@@ -232,7 +222,7 @@ function drawPlot(canvas, cfg) {
         ctx.fillText("y", axisX + 8, pad + 10);
     }
 
-    // Area arsiran (integral)
+    // Area arsiran/integral
     if (cfg.shade) {
 
         const s = cfg.shade;
