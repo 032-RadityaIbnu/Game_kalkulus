@@ -1,12 +1,5 @@
 "use strict";
 
-// =============================================
-// CALCULUS QUEST - EFFECTS
-// Tema (night/day) · Lenis · GSAP + ScrollTrigger · Motion
-// Semua animasi opsional: kalau CDN gagal dimuat atau pengguna memilih
-// "reduce motion", game tetap jalan normal tanpa efek.
-// =============================================
-
 (() => {
 
     const root = document.documentElement;
@@ -24,18 +17,13 @@
 
     if (hasST) gsap.registerPlugin(ScrollTrigger);
 
-
-    // =============================================
-    // 1. THEME: NIGHT (default) / DAY (pearl)
-    // =============================================
-
     function getTheme() {
         return root.getAttribute("data-theme") === "day" ? "day" : "night";
     }
 
     function updateToggleButtons(theme) {
 
-        const toDay = theme === "night";   // tombol menawarkan mode kebalikannya
+        const toDay = theme === "night"; 
 
         document.querySelectorAll("[data-theme-toggle]").forEach(button => {
 
@@ -55,7 +43,6 @@
 
     function setTheme(theme, save = true) {
 
-        // transisi warna halus hanya saat pengguna menekan tombol
         if (save && !reduceMotion) {
             root.classList.add("theme-switching");
             setTimeout(() => root.classList.remove("theme-switching"), 500);
@@ -91,11 +78,6 @@
 
     updateToggleButtons(getTheme());
 
-
-    // =============================================
-    // 2. LENIS SMOOTH SCROLL (+ sinkron ke ScrollTrigger)
-    // =============================================
-
     let lenis = null;
 
     if (hasLenis) {
@@ -104,7 +86,6 @@
             duration: 1.15,
             easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
-            // area yang punya scroll sendiri tidak ikut di-smooth
             prevent: node =>
                 !!(node.classList && node.classList.contains("table-wrap")) ||
                 !!(node.closest && node.closest(".modal"))
@@ -125,21 +106,12 @@
         }
     }
 
-
-    // =============================================
-    // 3. JUDUL MUNCUL PER KATA (GSAP + ScrollTrigger)
-    // =============================================
-
-    // Pecah teks jadi <span class="word"><span class="word-inner">kata</span></span>.
-    // Struktur HTML di dalam judul (<br>, <span>) tetap dipertahankan.
     function splitWords(el) {
 
         if (el.querySelector(".word-inner")) {
             return el.querySelectorAll(".word-inner");
         }
 
-        // pembaca layar membaca judul utuh, bukan kata per kata
-        // (rumus KaTeX diganti kode TeX-nya agar tidak terbaca ganda)
         const labelClone = el.cloneNode(true);
 
         labelClone.querySelectorAll(".katex").forEach(math => {
@@ -183,7 +155,6 @@
                 } else if (child.nodeType === Node.ELEMENT_NODE &&
                            child.classList.contains("katex")) {
 
-                    // rumus matematika dianimasikan utuh, jangan dipecah per huruf
                     const word = document.createElement("span");
                     const inner = document.createElement("span");
 
@@ -267,15 +238,13 @@
 
         if (!screen || !hasGsap) return;
 
-        // buat ulang semua trigger untuk layar yang baru tampil
         if (hasST) ScrollTrigger.getAll().forEach(trigger => trigger.kill());
 
         screen.querySelectorAll(TITLE_SELECTOR).forEach(el => {
-            // judul kuis dianimasikan terpisah (tidak lewat scroll)
+
             animateTitle(el, el.id !== "question-text");
         });
 
-        // teks pendukung: muncul berurutan setelah judul
         const soft = Array.from(screen.querySelectorAll(SOFT_SELECTOR))
             .filter(el => !el.closest("[hidden]"));
 
@@ -296,7 +265,6 @@
             );
         }
 
-        // ikon hasil: muncul dengan efek "pop"
         const resultIcon = screen.querySelector(".result-icon");
 
         if (resultIcon) {
@@ -315,7 +283,6 @@
             );
         }
 
-        // kartu: naik perlahan saat masuk viewport
         screen.querySelectorAll(CARD_SELECTOR).forEach((card, index) => {
 
             gsap.fromTo(
@@ -341,7 +308,6 @@
         if (hasST) ScrollTrigger.refresh();
     }
 
-    // Soal baru: kata-kata pertanyaan + opsi jawaban muncul bergantian
     function animateQuestion(includeTitle = true) {
 
         const screen = $("quiz-screen");
@@ -376,7 +342,6 @@
 
         const screenId = event.detail && event.detail.screenId;
 
-        // tunggu layout layar yang baru ditampilkan selesai
         requestAnimationFrame(() => {
             animateScreen(screenId);
             bindHover();
@@ -395,14 +360,7 @@
         if (hasST) ScrollTrigger.refresh();
     });
 
-
-    // =============================================
-    // 4. HOVER & PRESS (Motion)
-    // =============================================
-
     const SPRING = { type: "spring", stiffness: 380, damping: 22 };
-
-    // urutan penting: aturan yang lebih spesifik diletakkan lebih dulu
     const HOVERS = [
         { sel: ".theme-toggle",         to: { scale: 1.08 },       child: ".theme-icon", childTo: { rotate: 25 } },
         { sel: ".world-card",           to: { y: -8 },            child: ".world-icon", childTo: { scale: 1.15, rotate: -6 } },
@@ -473,9 +431,6 @@
             });
         });
     }
-
-    // Elemen yang dibuat ulang lewat innerHTML (kartu dunia, daftar quest,
-    // opsi jawaban, isi materi) otomatis ikut dipasang hover-nya.
     let hoverQueued = false;
 
     const hoverObserver = new MutationObserver(() => {
@@ -496,11 +451,6 @@
     });
 
     bindHover();
-
-
-    // =============================================
-    // 5. MODAL: animasi masuk + kunci scroll
-    // =============================================
 
     const MODALS = ["guide-modal", "message-modal"];
 

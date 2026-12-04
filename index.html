@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculus Quest - Adventure Begins</title>
-
-    <!-- Terapkan tema tersimpan sebelum render agar tidak berkedip (default: night) -->
+    
     <script>
         (function () {
             var theme = "night";
@@ -14,7 +13,6 @@
         })();
     </script>
 
-    <!-- KaTeX: penulisan rumus matematika -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800;900&family=Saira:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +21,6 @@
 </head>
 <body>
 
-    <!-- MAIN MENU -->
     <main id="main-menu" class="screen active">
         <div class="overlay"></div>
 
@@ -43,7 +40,6 @@
                 <div class="hero-judul">
                     <h1>THE WORLD<br>OF <span class="doto">CALCULUS</span></h1>
                 </div>
-
                 <p>
                     Sebuah petualangan untuk memulihkan dunia melalui
                     kekuatan <b>Limit, Derivatives, dan Integral.</b>
@@ -68,19 +64,15 @@
                     </button>
                 </div>
             </div>
-            <!-- ROTATING WORLD ASSETS (RIGHT SIDE) -->
             <div class="hero-showcase" aria-hidden="true">
-                <!-- Slide 1: Forest -->
                 <div class="hero-slide active">
                     <img src="assets/whiteforest.png" alt="" class="asset-night">
                     <img src="assets/blackforest.png" alt="" class="asset-day">
                 </div>
-                <!-- Slide 2: Mountains -->
                 <div class="hero-slide">
                     <img src="assets/whitemountains.png" alt="" class="asset-night">
                     <img src="assets/blackmountains.png" alt="" class="asset-day">
                 </div>
-                <!-- Slide 3: Castle -->
                 <div class="hero-slide">
                     <img src="assets/whitecastle.png" alt="" class="asset-night">
                     <img src="assets/blackcastle.png" alt="" class="asset-day">
@@ -89,7 +81,6 @@
         </section>
     </main>
 
-    <!-- WORLD MAP -->
     <main id="world-map" class="screen">
 
         <nav class="game-navbar">
@@ -123,8 +114,6 @@
         </section>
     </main>
 
-
-    <!-- GUIDE MODAL -->
     <div id="guide-modal" class="modal"
         role="dialog" aria-modal="true" aria-labelledby="guide-title">
 
@@ -152,35 +141,22 @@
         </div>
     </div>
 
-
-    <!-- MESSAGE MODAL -->
     <div id="message-modal" class="modal"
         role="dialog" aria-modal="true" aria-labelledby="message-title">
-
         <div class="modal-content" data-lenis-prevent>
-
             <h2 id="message-title"></h2>
-
             <p id="message-text"></p>
-
             <button id="message-button" onclick="closeMessage()">
                 CONTINUE
             </button>
-
         </div>
     </div>
 
-
-    <!-- TOAST -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-
-    <!-- QUEST SCREEN -->
     <main id="quest-screen" class="screen">
-
         <nav class="game-navbar">
             <div class="logo">lim | dy | dx | ∫</div>
-
             <div class="player-info">
                 <span class="level-display">⚔ ADVENTURER</span>
                 <span class="xp-display">⭐ 0 XP</span>
@@ -191,68 +167,41 @@
                 </button>
             </div>
         </nav>
-
         <section class="quest-container">
-
             <button class="back-btn" onclick="backToMap()">
                 ← BACK TO WORLD MAP
             </button>
-
             <div class="quest-header">
-
                 <span class="eyebrow" id="quest-world">
                     WORLD #1
                 </span>
-
                 <h1 id="quest-title">LIMIT FOREST</h1>
-
                 <p id="quest-description">
                     Discover the mystery of approaching values.
                 </p>
-
             </div>
-
-
             <div class="adventure-layout">
-
-                <!-- NPC -->
                 <div class="npc-panel">
-
                     <div class="npc-avatar" id="npc-avatar">🧙</div>
-
                     <span class="eyebrow" id="npc-role">FOREST GUARDIAN</span>
-
                     <h2 id="npc-name">Eldric the Wise</h2>
-
                     <div class="dialogue-box">
                         <p id="npc-dialogue"></p>
                     </div>
-
                 </div>
-
-
-                <!-- QUEST JOURNAL -->
                 <div class="quest-panel">
-
                     <span class="eyebrow">YOUR MISSION</span>
-
                     <h2>QUEST JOURNAL</h2>
-
                     <div id="quest-list"></div>
-
                     <button class="primary-btn quest-start"
                         id="quest-action-button">
                         BEGIN FIRST QUEST →
                     </button>
-
                 </div>
-
             </div>
         </section>
     </main>
-
-
-    <!-- LEARNING SCREEN -->
+    
     <main id="learning-screen" class="screen">
 
         <nav class="game-navbar">
@@ -300,7 +249,7 @@
     </main>
 
 
-    <!-- QUIZ SCREEN -->
+    
     <main id="quiz-screen" class="screen">
 
         <nav class="game-navbar">
@@ -390,7 +339,7 @@
     </main>
 
 
-    <!-- RESULT SCREEN -->
+    
     <main id="result-screen" class="screen">
 
         <section class="result-container">
@@ -444,14 +393,14 @@
     </main>
 
 
-    <!-- Libraries -->
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 
-    <!-- Game + efek -->
+    
     <script src="script.js"></script>
     <script src="effects.js"></script>
 

@@ -21,7 +21,7 @@
     --surface: #1b2340;
     --plot-bg: #0b1020;
 
-    --ink: 255 255 255;            /* dipakai untuk garis & lapisan transparan */
+    --ink: 255 255 255;            
     --text: #ffffff;
     --text-soft: #c1c8d8;
     --text-muted: #aab5c8;
@@ -48,7 +48,7 @@
 :root[data-theme="day"] {
     color-scheme: light;
 
-    /* PEARL: putih hangat dengan sedikit semburat lavender, bukan putih murni */
+    
     --bg: #ece9e4;
     --bg-glow: #faf8f4;
     --page-bg:
@@ -59,15 +59,15 @@
     --surface: #f6f4f0;
     --plot-bg: #0b1020;
 
-    /* teks: tinta aubergine (ungu-hitam) yang menyatu dengan semburat lavender pearl */
+    
     --ink: 39 31 48;
-    --text: #271f30;          /* 13:1 di atas pearl */
-    --text-soft: #4a4056;     /*  8:1 */
-    --text-muted: #6a5f76;    /*  5:1 */
+    --text: #271f30;          
+    --text-soft: #4a4056;     
+    --text-muted: #6a5f76;    
 
     --gold: #eebd61;
     --gold-rgb: 238 189 97;
-    --gold-text: #7a4f08;     /* emas-perunggu tua, 5.9:1 */
+    --gold-text: #7a4f08;     
     --gold-hover: #f6cb77;
     --on-accent: #151525;
     --tip-text: #5b3f10;
@@ -86,7 +86,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
 
-/* transisi warna halus saat tema diganti */
+
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,
@@ -125,7 +125,7 @@ body {
 
 button {
     cursor: pointer;
-    /* transform sengaja tidak di-transition: hover/press dianimasikan oleh Motion */
+    
     transition: background-color .25s, border-color .25s, color .25s, opacity .25s;
     font-weight: 700;
 }
@@ -293,7 +293,7 @@ button:disabled {
     filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.28));
 }
 
-/* Theme matching: Night shows white assets, Day shows black assets */
+
 :root .asset-day,
 :root[data-theme="night"] .asset-day {
     display: none;
@@ -1070,7 +1070,7 @@ button:disabled {
     top: 14px;
     left: 16px;
     z-index: 1;
-    color: #f4c66a; /* grafik selalu di panel gelap */
+    color: #f4c66a; 
     font-weight: 800;
     font-size: 14px;
 }
@@ -1245,7 +1245,7 @@ button:disabled {
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    /* ruang ekstra supaya huruf (g, y, j) tidak terpotong */
+    
     padding: .08em .03em .16em;
     margin: -.08em -.03em -.16em;
 }
@@ -1354,7 +1354,7 @@ h3     { font-weight: 700; }
     font-size: 1em;
 }
 
-/* rumus tidak boleh terpotong oleh pembungkus animasi kata */
+
 .word.word-math {
     overflow: visible;
     padding: 0;
@@ -1427,7 +1427,7 @@ h3     { font-weight: 700; }
     text-shadow: none;
 }
 
-/* Belahan bintang kiri & kanan saat pecah */
+
 .star-shard {
     position: absolute;
     inset: 0;
@@ -1446,7 +1446,7 @@ h3     { font-weight: 700; }
     animation: shardRight .75s cubic-bezier(.22, .61, .36, 1) forwards;
 }
 
-/* Serpihan kecil di sekitar bintang */
+
 .star-spark {
     position: absolute;
     left: 50%;
@@ -1770,7 +1770,7 @@ h3     { font-weight: 700; }
     justify-content: flex-end;
 }
 
-/* DESKTOP IMAGE FRAMING */
+
 #main-menu .hero-slide img {
     width: 100%;
     height: 100%;
@@ -1780,7 +1780,7 @@ h3     { font-weight: 700; }
     filter: brightness(1.2) contrast(1.1);
 }
 
-/* TABLET & MOBILE (<= 900px) */
+
 @media (max-width: 900px) {
     #main-menu .hero {
         flex-direction: column-reverse;

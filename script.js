@@ -52,11 +52,6 @@ function saveProgress() {
     storageSet(STORAGE_KEYS.quests, JSON.stringify(gameData.completedQuests));
 }
 
-
-// =============================================
-// 2. CONSTANTS AND HELPERS
-// =============================================
-
 const COLORS = {
     gold: "#f4c66a",
     green: "#77dba2",
@@ -71,8 +66,8 @@ const LEVEL_TITLES = [
 
 const XP_PER_LEVEL = 1000;
 const PERFECT_BONUS = 50;
-const MAX_STARS = 5;          // bintang (nyawa) di setiap level
-const FAIL_DELAY = 1600;      // jeda (ms) sebelum layar gagal muncul otomatis
+const MAX_STARS = 5;         
+const FAIL_DELAY = 1600;      
 
 function shuffled(list) {
     const copy = [...list];
@@ -94,12 +89,6 @@ const tip = (label, text) =>
 const lessonLabel = text =>
     `<span class="lesson-label">${text}</span>`;
 
-
-// =============================================
-// 2b. MATH RENDERING (KaTeX)
-// Penanda: $ ... $ = rumus satu baris, $$ ... $$ = rumus tampil (display).
-// =============================================
-
 function escapeHTML(text) {
     return String(text)
         .replace(/&/g, "&amp;")
@@ -109,13 +98,10 @@ function escapeHTML(text) {
 
 function renderTex(tex, display = false) {
 
-    // Pecahan, limit, dan integral memakai gaya display agar
-    // pembilang di atas penyebut dan batas limit berada di bawah "lim".
     const needsDisplay = /\\(lim|frac|dfrac|int|sum)(?![a-zA-Z])/.test(tex);
     const source = (!display && needsDisplay) ? "\\displaystyle " + tex : tex;
 
     if (typeof katex === "undefined") {
-        // KaTeX gagal dimuat (misalnya offline): tampilkan kode rumus apa adanya.
         return `<span class="math-fallback">${escapeHTML(tex)}</span>`;
     }
 
@@ -133,7 +119,6 @@ function renderTex(tex, display = false) {
 
 const MATH_PATTERN = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g;
 
-// Teks biasa dengan rumus di dalamnya -> HTML aman
 function richText(text) {
 
     let html = "";
@@ -151,7 +136,6 @@ function richText(text) {
     return html + escapeHTML(String(text).slice(last));
 }
 
-// String HTML (materi) dengan rumus di dalamnya -> HTML
 function mathifyHTML(html) {
     return html.replace(MATH_PATTERN, (match, display, inline) =>
         display !== undefined
@@ -159,11 +143,6 @@ function mathifyHTML(html) {
             : renderTex(inline.trim(), false)
     );
 }
-
-
-// =============================================
-// 3. CANVAS PLOT HELPER
-// =============================================
 
 function niceStep(range) {
     const raw = range / 6;
@@ -186,7 +165,6 @@ function drawPlot(canvas, cfg) {
     let ymin = cfg.ymin;
     let ymax = cfg.ymax;
 
-    // Skala sumbu y otomatis jika tidak ditentukan.
     if (ymin === undefined || ymax === undefined) {
 
         let lo = 0;
@@ -274,7 +252,7 @@ function drawPlot(canvas, cfg) {
         ctx.fill();
     }
 
-    // Kurva dan garis singgung (dipotong sesuai area grafik)
+    // Kurva dan garis singgung 
     ctx.save();
     ctx.beginPath();
     ctx.rect(pad, pad, W - 2 * pad, H - 2 * pad);
@@ -342,18 +320,10 @@ function drawPlot(canvas, cfg) {
     });
 }
 
-
-// =============================================
-// 4. WORLD AND QUEST DATA
-// =============================================
-
 const WORLD_ORDER = ["limit", "derivative", "integral"];
 
 const WORLDS = {
 
-    // -----------------------------------------
-    // WORLD 01 - LIMIT FOREST
-    // -----------------------------------------
     limit: {
         number: "WORLD #1",
         title: "LIMIT FOREST",
@@ -773,10 +743,6 @@ const WORLDS = {
         ]
     },
 
-
-    // -----------------------------------------
-    // WORLD 02 - DERIVATIVE MOUNTAINS
-    // -----------------------------------------
     derivative: {
         number: "WORLD #2",
         title: "DERIVATIVE MOUNTAINS",
@@ -1255,10 +1221,6 @@ const WORLDS = {
         ]
     },
 
-
-    // -----------------------------------------
-    // WORLD 03 - INTEGRAL KINGDOM
-    // -----------------------------------------
     integral: {
         number: "WORLD #3",
         title: "INTEGRAL KINGDOM",
@@ -1664,21 +1626,11 @@ const WORLDS = {
     }
 };
 
-
-// =============================================
-// 5. GAME STATE
-// =============================================
-
 let currentWorld = "limit";
 let currentQuestId = null;
 let session = null;
 let pendingReward = 0;
 let resultMode = "back";
-
-
-// =============================================
-// 6. PROGRESS HELPERS
-// =============================================
 
 const isQuestDone = id => gameData.completedQuests.includes(id);
 
@@ -1720,11 +1672,6 @@ function refreshXP() {
     if (learningXP) learningXP.textContent = gameData.xp;
 }
 
-
-// =============================================
-// 7. SCREEN, MODAL, AND TOAST
-// =============================================
-
 function showScreen(screenId) {
 
     const target = $(screenId);
@@ -1744,8 +1691,6 @@ function showScreen(screenId) {
     if (screenId === "quest-screen") renderQuestScreen();
 
     refreshXP();
-
-    // Lenis (jika aktif) menahan scroll native, jadi reset lewat Lenis
     if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo(0, 0);
 
@@ -1785,11 +1730,6 @@ document.addEventListener("keydown", event => {
     }
 });
 
-
-// =============================================
-// 8. MAIN MENU
-// =============================================
-
 function startGame() {
     showScreen("world-map");
 }
@@ -1823,11 +1763,6 @@ function resetProgress() {
     refreshXP();
     showToast("Progres berhasil direset.");
 }
-
-
-// =============================================
-// 9. WORLD MAP
-// =============================================
 
 function renderWorldMap() {
 
@@ -1895,17 +1830,10 @@ function backToMap() {
 }
 
 function backToQuest() {
-
-    // batalkan layar gagal otomatis jika pemain keluar lebih dulu
     if (session) clearTimeout(session.failTimer);
 
     showScreen("quest-screen");
 }
-
-
-// =============================================
-// 10. QUEST SCREEN AND JOURNAL
-// =============================================
 
 function renderQuestScreen() {
 
@@ -2005,11 +1933,6 @@ function renderQuestJournal() {
     }
 }
 
-
-// =============================================
-// 11. START QUEST (LEARNING SCREEN)
-// =============================================
-
 function startQuest(questId) {
 
     const world = WORLDS[currentWorld];
@@ -2036,11 +1959,6 @@ function startQuest(questId) {
 
     if (quest.onRender) quest.onRender();
 }
-
-
-// =============================================
-// 12. INTERACTIVE LESSON DEMOS
-// =============================================
 
 function updateApproachDemo(value) {
 
@@ -2095,11 +2013,6 @@ function updateAreaDemo(value) {
         points: b > 0 ? [{ x: b, y: b * b, color: COLORS.green }] : []
     });
 }
-
-
-// =============================================
-// 13. QUIZ ENGINE
-// =============================================
 
 function beginQuiz() {
 
@@ -2161,7 +2074,7 @@ function updateBossUI() {
 
 }
 
-// ---- Sistem 5 bintang ----
+// five-star system
 
 function starsMarkup(count, extraClass = "") {
 
@@ -2210,13 +2123,9 @@ function playStarBreakSound() {
         if (starAudioCtx.state === "suspended") starAudioCtx.resume();
 
         const now = starAudioCtx.currentTime;
-
-        // Master volume agar suara pecahnya jelas tapi tidak terlalu berisik
         const masterGain = starAudioCtx.createGain();
         masterGain.gain.setValueAtTime(0.22, now);
         masterGain.connect(starAudioCtx.destination);
-
-        // 1. Suara hentakan awal ("KRAK" saat bintang mulai retak)
         const impactOsc = starAudioCtx.createOscillator();
         const impactGain = starAudioCtx.createGain();
         impactOsc.type = "triangle";
@@ -2230,8 +2139,6 @@ function playStarBreakSound() {
         impactGain.connect(masterGain);
         impactOsc.start(now);
         impactOsc.stop(now + 0.065);
-
-        // 2. Suara retakan & gesekan pecahan kasar (High-pass noise putus-putus)
         const duration = 0.24;
         const bufferSize = Math.floor(starAudioCtx.sampleRate * duration);
         const buffer = starAudioCtx.createBuffer(1, bufferSize, starAudioCtx.sampleRate);
@@ -2239,7 +2146,6 @@ function playStarBreakSound() {
 
         for (let i = 0; i < bufferSize; i++) {
             const t = i / bufferSize;
-            // Buat pola retakan beruntun (crackle) yang cepat memudar
             const crackle = Math.random() > 0.35 ? (Math.random() * 2 - 1) : 0;
             data[i] = crackle * Math.pow(1 - t, 2.2);
         }
@@ -2259,25 +2165,17 @@ function playStarBreakSound() {
         highpass.connect(noiseGain);
         noiseGain.connect(masterGain);
         noise.start(now);
-
-        // 3. Denting 12 serpihan kristal kecil yang berjatuhan secara acak
         const shardCount = 12;
         for (let i = 0; i < shardCount; i++) {
-            // Waktu jatuh tiap serpihan menyebar dari 0.01s sampai 0.22s
             const delay = 0.01 + Math.random() * 0.21;
             const start = now + delay;
             const shardDur = 0.025 + Math.random() * 0.045;
-
             const osc = starAudioCtx.createOscillator();
             const gain = starAudioCtx.createGain();
-
-            // Frekuensi tinggi acak (2500 Hz - 6800 Hz) khas pecahan kaca kecil
             const freq = 2500 + Math.random() * 4300;
             osc.type = i % 2 === 0 ? "triangle" : "sine";
             osc.frequency.setValueAtTime(freq, start);
             osc.frequency.exponentialRampToValueAtTime(freq * 0.85, start + shardDur);
-
-            // Serpihan awal lebih keras, serpihan akhir makin pelan
             const vol = (0.28 * (1 - delay / 0.25)) + 0.04;
             gain.gain.setValueAtTime(vol, start);
             gain.gain.exponentialRampToValueAtTime(0.0008, start + shardDur);
@@ -2289,11 +2187,10 @@ function playStarBreakSound() {
             osc.stop(start + shardDur + 0.005);
         }
     } catch (error) {
-        // Abaikan jika browser tidak mendukung audio
+    
     }
 }
 
-// Dipanggil tepat satu kali per jawaban salah (dijaga oleh session.answered).
 function loseStar() {
 
     if (session.stars <= 0) return;
@@ -2310,7 +2207,6 @@ function loseStar() {
         star.className = "star lost";
         star.textContent = "☆";
 
-        // Belahan kiri dan kanan bintang yang terpisah dan jatuh
         const leftShard = document.createElement("span");
         leftShard.className = "star-shard left";
         leftShard.textContent = "★";
@@ -2321,7 +2217,6 @@ function loseStar() {
 
         star.append(leftShard, rightShard);
 
-        // 4 titik serpihan kecil yang memencar
         [
             { dx: "-14px", dy: "-12px" },
             { dx: "14px",  dy: "-10px" },
@@ -2335,7 +2230,6 @@ function loseStar() {
             star.appendChild(spark);
         });
 
-        // Hapus elemen pecahan dari DOM setelah animasi selesai
         setTimeout(() => {
             leftShard.remove();
             rightShard.remove();
@@ -2348,7 +2242,6 @@ function loseStar() {
         `${session.stars} dari ${MAX_STARS} bintang tersisa`
     );
 
-    // kilatan merah pada kartu soal
     const card = $("quiz-card");
     card.classList.remove("star-hit");
     void card.offsetWidth;
@@ -2407,9 +2300,6 @@ function renderQuestion() {
     window.dispatchEvent(new CustomEvent("questionrender"));
 }
 
-
-// ---- Pilihan ganda ----
-
 function renderChoiceQuestion(question) {
 
     const container = $("answer-options");
@@ -2439,9 +2329,6 @@ function renderChoiceQuestion(question) {
         container.appendChild(button);
     });
 }
-
-
-// ---- Tebak grafik turunan ----
 
 function renderGraphQuestion(question) {
 
@@ -2498,12 +2385,7 @@ function renderGraphQuestion(question) {
     });
 }
 
-
-// ---- Puzzle luas (integral) ----
-
 function renderAreaQuestion(question) {
-
-    // batas bawah (a) opsional; default 0
     const lo = question.a || 0;
 
     $("question-visual").innerHTML = `
@@ -2569,9 +2451,6 @@ function renderAreaQuestion(question) {
     });
 }
 
-
-// ---- Penilaian jawaban ----
-
 function chooseOption(selected, isCorrect, explanation) {
 
     if (session.answered) return;
@@ -2628,11 +2507,7 @@ function resolveAnswer(isCorrect, explanation) {
     if (session.failed) {
 
         nextButton.textContent = "SEE RESULT →";
-
-        // Level gagal seketika: tidak ada soal lagi. Layar gagal muncul
-        // otomatis setelah animasi bintang terakhir pecah.
         const thisSession = session;
-
         session.failTimer = setTimeout(() => {
             if (session === thisSession) finishQuiz();
         }, FAIL_DELAY);
@@ -2663,19 +2538,12 @@ function nextQuestion() {
     }
 }
 
-
-// =============================================
-// 14. RESULT AND REWARD
-// =============================================
-
 function showResult() {
 
     const quest = session.quest;
     const total = quest.questions.length;
     const correct = session.correct;
     const wrong = session.wrong;
-
-    // Level selesai hanya jika semua soal terjawab dan minimal 1 bintang tersisa.
     const passed = !session.failed && session.stars > 0;
     const perfect = passed && correct === total;
     const alreadyDone = isQuestDone(quest.id);
@@ -2730,7 +2598,6 @@ function showResult() {
         $("result-back-button").textContent = "← BACK TO LEVEL SELECTION";
     }
 
-    // Ringkasan bintang, jawaban benar/salah, dan skor
     $("result-stars").innerHTML = starsMarkup(session.stars);
     $("result-stars").setAttribute(
         "aria-label",
@@ -2740,8 +2607,6 @@ function showResult() {
     $("result-breakdown").textContent =
         `Benar: ${correct}  ·  Salah: ${wrong}  ·  Skor: ${score} XP`;
 
-    // Replay quest yang sudah selesai: tombol utama sudah "BACK TO QUEST",
-    // jadi tombol kembali kedua disembunyikan agar tidak dobel.
     $("result-back-button").style.display =
         resultMode === "back" ? "none" : "";
 
@@ -2799,11 +2664,6 @@ function claimQuestReward() {
     }
 }
 
-
-// =============================================
-// 15. INITIALIZATION
-// =============================================
-
 document.addEventListener("DOMContentLoaded", () => {
 
     saveProgress();
@@ -2811,9 +2671,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showScreen("main-menu");
 });
 
-// =============================================
-// 16. HERO SHOWCASE CAROUSEL (6-SECOND CYCLE)
-// =============================================
 (function initHeroShowcase() {
     const slides = document.querySelectorAll(".hero-slide");
     if (slides.length < 2) return;
@@ -2824,21 +2681,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const currentSlide = slides[currentIndex];
         const nextIndex = (currentIndex + 1) % slides.length;
         const nextSlide = slides[nextIndex];
-
-        // Slide current asset out to the left
         currentSlide.classList.remove("active");
         currentSlide.classList.add("exit-left");
-
-        // Prepare next asset on the right, then slide it into the center
         nextSlide.classList.remove("exit-left");
-        void nextSlide.offsetWidth; // force reflow so transition triggers cleanly
+        void nextSlide.offsetWidth; 
         nextSlide.classList.add("active");
-
-        // Clean up exit class after the 0.9s CSS transition finishes
         setTimeout(() => {
             currentSlide.classList.remove("exit-left");
         }, 950);
-
         currentIndex = nextIndex;
     }, 6000);
 })();
